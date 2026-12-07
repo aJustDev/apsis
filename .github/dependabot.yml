@@ -1,0 +1,8 @@
+# Solo las actions de los workflows: van fijadas por SHA (con la version en
+# un comentario) y Dependabot sube el SHA y el comentario a la vez.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
