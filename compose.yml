@@ -46,6 +46,8 @@ services:
   migrate:
     image: apsis:prod
     container_name: apsis-migrate
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
     build:
       context: .
     env_file: .env
@@ -70,6 +72,12 @@ services:
   api:
     image: apsis:prod
     container_name: apsis-api
+    # Endurecido: sin escalar privilegios, sin capacidades de Linux y con el
+    # sistema de ficheros de solo lectura (solo /tmp, en memoria).
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: ["/tmp"]
     build:
       context: .
     env_file: .env
