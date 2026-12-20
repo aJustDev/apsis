@@ -47,6 +47,9 @@ services:
     image: apsis:prod
     container_name: apsis-migrate
     security_opt: ["no-new-privileges:true"]
+    # Fijado aqui y no solo en el Dockerfile: este compose lo instala root en el
+    # servidor (cartagena: procesos/deploy.md) y el Dockerfile viene del repo.
+    user: "1000:1000"
     cap_drop: [ALL]
     build:
       context: .
@@ -75,6 +78,9 @@ services:
     # Endurecido: sin escalar privilegios, sin capacidades de Linux y con el
     # sistema de ficheros de solo lectura (solo /tmp, en memoria).
     security_opt: ["no-new-privileges:true"]
+    # Fijado aqui y no solo en el Dockerfile: este compose lo instala root en el
+    # servidor (cartagena: procesos/deploy.md) y el Dockerfile viene del repo.
+    user: "1000:1000"
     cap_drop: [ALL]
     read_only: true
     tmpfs: ["/tmp"]

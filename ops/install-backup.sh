@@ -7,7 +7,9 @@
 #
 #   ssh -t cartagena 'bash /opt/apsis/ops/install-backup.sh'
 #
-# Requiere que el repo ya este desplegado en /opt/apsis. Las unidades se
+# Requiere que el repo ya este desplegado en /opt/apsis y que root haya
+# instalado el script de backup (`sudo app-instalar apsis` lo copia de
+# ops/backup.sh a /usr/local/sbin/backup-apsis). Las unidades se
 # copian a /etc en vez de enlazarse: el deploy hace `git reset --hard` y un
 # enlace al checkout se quedaria a merced de esa rama.
 set -euo pipefail
@@ -17,7 +19,7 @@ BACKUP_DIR="${BACKUP_DIR:-/srv/apsis-backups}"
 UNIT_DIR=/etc/systemd/system
 OWNER="${OWNER:-$(id -un)}"
 
-[ -x "$APP_DIR/ops/backup.sh" ] || { echo "falta $APP_DIR/ops/backup.sh (despliega primero)" >&2; exit 1; }
+[ -x /usr/local/sbin/backup-apsis ] || { echo "falta /usr/local/sbin/backup-apsis: instalalo con sudo app-instalar apsis" >&2; exit 1; }
 
 sudo install -d -o "$OWNER" -g "$OWNER" -m 0750 "$BACKUP_DIR"
 sudo install -m0644 "$APP_DIR/ops/systemd/apsis-backup.service" "$UNIT_DIR/apsis-backup.service"
